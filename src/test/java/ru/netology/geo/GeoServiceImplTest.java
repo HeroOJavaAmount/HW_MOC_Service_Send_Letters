@@ -1,6 +1,7 @@
 package ru.netology.geo;
 
 import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
@@ -47,5 +48,13 @@ class GeoServiceImplTest {
 
                 Arguments.of("10.0.0.1", null)
         );
+    }
+    @Test
+    @DisplayName("Метод byCoordinates выбрасывает исключение, так как не реализован")
+    void byCoordinates_throwsRuntimeException() {
+
+        GeoServiceImpl geoService = new GeoServiceImpl();
+
+        assertThrows(RuntimeException.class, () -> geoService.byCoordinates(55.75, 37.62));
     }
 }
